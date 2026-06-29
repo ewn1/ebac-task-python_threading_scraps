@@ -72,6 +72,14 @@ def modo_single_thread(movie_links):
     for link in movie_links:
         extract_movie_details(link)
 
+def modo_multithreading(movie_links):
+    print("\n--- TESTE COM MULTITHREADING (CONCORRENTE) ---")
+    inicializar_csv()
+    
+    trabalhadores = min(MAX_TRABALHADORES, len(movie_links))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=trabalhadores) as executor:
+        executor.map(extract_movie_details, movie_links)
+
 def modo_multiprocessing(movie_links):
     print("\n--- TESTE COM MULTIPROCESSING (PARALELO) ---")
     inicializar_csv()
@@ -95,6 +103,7 @@ def main():
     start_time = time.time()
     
     #modo_single_thread(movie_links)
+    #modo_multithreading(movie_links)
     modo_multiprocessing(movie_links)
 
     end_time = time.time()
